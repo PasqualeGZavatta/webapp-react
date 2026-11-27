@@ -1,5 +1,11 @@
+import AppLayout from "./layouts/AppLayout";
+
 function App() {
-  return <></>;
+  return (
+    <>
+      <AppLayout />
+    </>
+  );
 }
 
 export default App;
