@@ -1,7 +1,7 @@
 export default function FooterLayout() {
   return (
-    <div>
+    <footer className="py-1 text-center mt-auto">
       <h3>FooterLayout</h3>
-    </div>
+    </footer>
   );
 }

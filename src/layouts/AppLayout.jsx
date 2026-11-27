@@ -4,15 +4,14 @@ import FooterLayout from "./FooterLayout";
 
 export default function AppLayout() {
   return (
-    <div>
-      <HeaderLayout />
-
-      <main>
-        <Outlet />
-      </main>
-      <footer>
+    <>
+      <div className="d-flex flex-column min-vh-100">
+        <HeaderLayout />
+        <main className="px-4 py-2">
+          <Outlet />
+        </main>
         <FooterLayout />
-      </footer>
-    </div>
+      </div>
+    </>
   );
 }
