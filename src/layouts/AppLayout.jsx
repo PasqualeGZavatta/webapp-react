@@ -5,9 +5,8 @@ import FooterLayout from "./FooterLayout";
 export default function AppLayout() {
   return (
     <div>
-      <header>
-        <HeaderLayout />
-      </header>
+      <HeaderLayout />
+
       <main>
         <Outlet />
       </main>

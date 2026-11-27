@@ -1,7 +1,10 @@
 export default function HeaderLayout() {
   return (
-    <div>
-      <h1>HeaderLayout</h1>
-    </div>
+    <header className="d-flex flex-raw">
+      <p className="">logo</p>
+      <h1>SiteName</h1>
+      <p>searcBar</p>
+      <p>navbar</p>
+    </header>
   );
 }
