@@ -11,3 +11,9 @@ ul li {
   width: 100px;
   height: 100px;
 }
+
+.errorAllert {
+  background-color: rgba(219, 219, 219, 0.8);
+  border: 1px solid black;
+  border-radius: 20px;
+}
