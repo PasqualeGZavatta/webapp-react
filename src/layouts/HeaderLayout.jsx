@@ -29,7 +29,11 @@ export default function HeaderLayout() {
         <ul className="d-flex gap-3">
           {navLinks.map((item) => (
             <li key={item.name}>
-              <NavLink to={item.path}>{item.name}</NavLink>
+              <NavLink
+                to={item.path}
+                className={({ isActive }) => (isActive ? "fw-bold" : "")}>
+                {item.name}
+              </NavLink>
             </li>
           ))}
         </ul>
