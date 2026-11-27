@@ -1,16 +1,18 @@
 import { Outlet } from "react-router";
+import HeaderLayout from "./HeaderLayout";
+import FooterLayout from "./FooterLayout";
 
 export default function AppLayout() {
   return (
     <div>
       <header>
-        <h1>Header test</h1>
+        <HeaderLayout />
       </header>
       <main>
         <Outlet />
       </main>
       <footer>
-        <p>FooterTest</p>
+        <FooterLayout />
       </footer>
     </div>
   );
