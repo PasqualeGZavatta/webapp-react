@@ -17,3 +17,12 @@ ul li {
   border: 1px solid black;
   border-radius: 20px;
 }
+
+body {
+  background-color: bisque;
+
+  header,
+  footer {
+    background-color: rgb(212, 168, 113);
+  }
+}
