@@ -5,6 +5,7 @@ import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import CharactersPage from "./pages/CharactersPage";
+import SingleCharacterPage from "./pages/SingleCharacterPage";
 
 function App() {
   return (
@@ -22,6 +23,11 @@ function App() {
             <Route
               path="/characters"
               element={<CharactersPage />}
+            />
+
+            <Route
+              path="/characters/:id"
+              element={<SingleCharacterPage />}
             />
 
             <Route

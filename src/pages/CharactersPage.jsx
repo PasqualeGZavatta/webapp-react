@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useEffect } from "react";
+import { Link } from "react-router";
 
 export default function CharactersPage() {
   const [characters, setCharacters] = useState([]);
@@ -41,6 +42,11 @@ export default function CharactersPage() {
                     <div>
                       <p>hp: {character.hp}</p>
                     </div>
+                    <Link
+                      to={`${character.id}`}
+                      className="d-flex justify-content-end my-0">
+                      View here
+                    </Link>
                   </section>
                 </div>
               </div>
