@@ -12,11 +12,11 @@ export default function HeaderLayout() {
     },
 
     {
-      name: "About Us",
+      name: "About Us (Change into preferences)",
       path: "/about",
     },
     {
-      name: "Contact Us",
+      name: "Contact Us (change into IA helper or )",
       path: "/contact",
     },
   ];
@@ -24,7 +24,7 @@ export default function HeaderLayout() {
   return (
     <header className="d-flex justify-content-between px-4 py-2 align-items-center">
       <div className="d-flex justify-content-between gap-4 align-items-center">
-        <h1>D&D deck</h1>
+        <h1>D&D Character Planner</h1>
         <p className="">logo</p>
       </div>
       <p>searcBar</p>
