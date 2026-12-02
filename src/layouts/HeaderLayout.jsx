@@ -10,7 +10,14 @@ export default function HeaderLayout() {
       name: "Characters",
       path: "/characters",
     },
+    {
+      name: "New Character",
+      path: "/new-character",
+    },
 
+    /* 
+    
+    
     {
       name: "About Us (Change into preferences)",
       path: "/about",
@@ -19,6 +26,7 @@ export default function HeaderLayout() {
       name: "Contact Us (change into IA helper or )",
       path: "/contact",
     },
+    */
   ];
 
   return (

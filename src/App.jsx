@@ -6,6 +6,7 @@ import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import CharactersPage from "./pages/CharactersPage";
 import SingleCharacterPage from "./pages/SingleCharacterPage";
+import NewCharacter from "./pages/NewCharacter";
 
 function App() {
   return (
@@ -30,6 +31,10 @@ function App() {
               element={<SingleCharacterPage />}
             />
 
+            <Route
+              path="/new-character"
+              element={<NewCharacter />}
+            />
             <Route
               path="/contact"
               element={<ContactPage />}

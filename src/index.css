@@ -36,3 +36,10 @@ body {
   max-width: fit-content;
   max-height: fit-content;
 }
+
+.half-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  width: 700px;
+}

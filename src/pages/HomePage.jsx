@@ -2,6 +2,7 @@ export default function HomePage() {
   return (
     <div>
       <h2>TODO</h2>
+      <p>Cambiare visibilità nella navbar header delle preferenze e IA</p>
       <p>Per me che sto programmando vanno cambiate le cards con:</p>
       <p>
         Img ,badge stato (attivo , backup, morto)Forse in verticale sulla sintra
