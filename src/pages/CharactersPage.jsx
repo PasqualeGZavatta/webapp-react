@@ -23,6 +23,20 @@ export default function CharactersPage() {
   return (
     <div className="container">
       <h2>Characters</h2>
+      <div>
+        <h3>TODO</h3>
+        <h5>Rivedere Home</h5>
+        <p>mettere view sulla sinistra e modifica sulla destra</p>
+        <p>
+          Fare una icona "+" che crea un pg velocemente come post scegliendo
+          solo: "nome, classe, razza"
+        </p>
+        <p>
+          Mettere un limit di 10 characters con una freccetta che va a pag 2-3 e
+          cosi via. Altrimenti e piu indicato forse farne caricare ogni volta 10
+          finchè non finiscono
+        </p>
+      </div>
 
       <div className="row row-cols-2 g-4 mb-5 ">
         {characters.map((character) => (

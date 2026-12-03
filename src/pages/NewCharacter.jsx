@@ -4,26 +4,35 @@ import { useState } from "react";
 export default function NewCharacter() {
   //   const [level, setLevel] = useState(1);
 
-  //name
-  const [nameChar, setNameChar] = useState("");
+  //creazione character
+
+  const [fields, setFields] = useState({
+    //
+    name: "",
+    classId: null,
+    raceId: null,
+
+    //
+    //
+    //
+  });
+
+  //chiamare sempre setFields
 
   //class
   const [classChar, setClassChar] = useState([]);
-  const [classSelected, setClassSelected] = useState(null);
-  const [classSelectedId, setClassSelectedId] = useState(null);
 
   //race
   const [raceChar, setRaceChar] = useState([]);
-  const [raceSelected, setRaceSelected] = useState(null);
 
-  //originFeat
-  const [originFeat, setOriginFeat] = useState("");
+  // //originFeat
+  // const [originFeat, setOriginFeat] = useState("");
 
-  //backgroundS
-  const [background, setBackground] = useState("");
+  // //backgroundS
+  // const [background, setBackground] = useState("");
 
-  //status
-  const [status, setStatus] = useState("");
+  // //status
+  // const [status, setStatus] = useState("");
 
   //USeEFfect
   useEffect(() => {
@@ -46,21 +55,20 @@ export default function NewCharacter() {
 
   //PRINT EFFECT
   useEffect(() => {
-    console.log(classSelected);
-  }, [classSelected]);
+    console.log(fields.classId);
+  }, [fields.classId]);
 
   useEffect(() => {
-    console.log(raceSelected);
-  }, [raceSelected]);
+    console.log(fields.raceId);
+  }, [fields.raceId]);
 
   //Handle FUnction
   function handleClassSelect(e, id) {
     e.preventDefault();
-    setClassSelectedId(id);
-    setClassSelected(e.target.value);
+    setFields((actual) => ({ ...actual, classId: id }));
   }
   function handleRaceSelect(e) {
-    setRaceSelected(e.target.value);
+    setFields((actual) => ({ ...actual, raceId: Number(e.target.value) }));
     console.log(raceChar);
   }
 
@@ -79,12 +87,20 @@ export default function NewCharacter() {
   return (
     <section className="container">
       <h1>New Character</h1>
-      <p>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi tempora
-        deserunt dolores. Quisquam illum possimus harum voluptatem excepturi,
-        velit blanditiis aut alias ratione laborum reprehenderit, officiis minus
-        similique provident expedita.
-      </p>
+      <h2>TODO</h2>
+      <div>
+        <p>Dovrei fare da backend (credo) tanti modelli nuovi tratti, bg.</p>
+        <p>Status lo metto in una vars in lib</p>
+        <p>Per ora forse metto anche bg e Starting feat in una vars</p>
+        <p>
+          Entrambi sarnno dei menu a tendina, con ricerca(se possibile) OPPURE
+          un menu che si apre laterale con una griglia con tutti pulsantinic he
+          hanno l'effetto di chiudere la tendina e selezionarlo Con la scelta
+          sulla destra e una piccola x che permette di cambiarlo
+        </p>
+        <p>Status è sicuro un menu a tendina molto veloce</p>
+        <p>Finito cio vado di rifinitura del submit con la post</p>
+      </div>
       <form>
         <label
           htmlFor="name"
@@ -96,7 +112,13 @@ export default function NewCharacter() {
           name=""
           id=""
           className="form-control"
-          value={nameChar}
+          value={fields.name}
+          onChange={(e) =>
+            setFields((actual) => ({
+              ...actual,
+              name: e.target.value,
+            }))
+          }
         />
 
         {/*EVENTUALE START A SECONDA DEL LIVELLO SELEZIONAT 
@@ -146,12 +168,12 @@ export default function NewCharacter() {
                 backgroundColor: item.color_class,
                 color: "#fff",
                 opacity:
-                  classSelectedId !== null && classSelectedId !== item.id
+                  fields.classId !== null && fields.classId !== item.id
                     ? 0.45
                     : 1,
                 transition: "opacity 0.2s ease",
                 outline:
-                  classSelectedId === item.id ? "3px solid #000" : "none",
+                  fields.classId === item.id ? "3px solid #000" : "none",
               }}
               onClick={(e) => handleClassSelect(e, item.id)}>
               {item.name}
@@ -167,38 +189,40 @@ export default function NewCharacter() {
                 type="radio"
                 name="race"
                 className="radio"
-                value={item.name}
-                checked={raceSelected === item.name}
+                value={item.id}
+                checked={fields.raceId === item.id}
                 onChange={handleRaceSelect}
               />
               <span> {item.name}</span>
             </div>
           ))}
         </div>
-        <label htmlFor="">Starting Feat </label>
-        <input
-          type="text"
-          name=""
-          id=""
-          className="form-control"
-          value={originFeat}
-        />
-        <label htmlFor="">Background </label>
-        <input
-          type="text"
-          name=""
-          id=""
-          className="form-control"
-          value={background}
-        />
-        <label htmlFor="">Status </label>
-        <input
-          type="text"
-          name=""
-          id=""
-          className="form-control"
-          value={status}
-        />
+        {/* <div>
+          <label htmlFor="">Starting Feat </label>
+          <input
+            type="text"
+            name=""
+            id=""
+            className="form-control"
+            value={originFeat}
+          />
+          <label htmlFor="">Background </label>
+          <input
+            type="text"
+            name=""
+            id=""
+            className="form-control"
+            value={background}
+          />
+          <label htmlFor="">Status </label>
+          <input
+            type="text"
+            name=""
+            id=""
+            className="form-control"
+            value={status}
+          />
+        </div> */}
         <button onSubmit={handleSumbit}>Sumbit</button>
       </form>
     </section>
