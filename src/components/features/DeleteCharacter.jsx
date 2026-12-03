@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 export default function DeleteCharacter({ id }) {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ export default function DeleteCharacter({ id }) {
     }
 
     navigate(`/characters`);
+    toast.success("Character deleted");
   }
   return (
     <div>

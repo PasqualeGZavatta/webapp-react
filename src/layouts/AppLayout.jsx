@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import HeaderLayout from "./HeaderLayout";
 import FooterLayout from "./FooterLayout";
+import { ToastContainer } from "react-toastify";
 
 export default function AppLayout() {
   return (
@@ -10,6 +11,7 @@ export default function AppLayout() {
         <main className="px-4 py-2">
           <Outlet />
         </main>
+        <ToastContainer position="bottom-right" />
         <FooterLayout />
       </div>
     </>
