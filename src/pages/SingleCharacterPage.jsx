@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import avatarImg from "../assets/avatarExample.jpg";
 import { useState } from "react";
 import { useEffect } from "react";
+import DeleteCharacter from "../components/features/DeleteCharacter";
 
 export default function SingleCharacterPage() {
   const { id } = useParams();
@@ -24,6 +25,7 @@ export default function SingleCharacterPage() {
       <Link to="/characters">Back</Link>
 
       <h2>CHARACTER HERE n : {id}</h2>
+      <DeleteCharacter id={id} />
       <div className="d-flex">
         <img
           src={avatarImg}
