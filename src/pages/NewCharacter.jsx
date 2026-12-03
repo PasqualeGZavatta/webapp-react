@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export default function NewCharacter() {
+  const navigate = useNavigate();
+
   //   const [level, setLevel] = useState(1);
 
   //creazione character
@@ -11,10 +14,6 @@ export default function NewCharacter() {
     name: "",
     classId: null,
     raceId: null,
-
-    //
-    //
-    //
   });
 
   //chiamare sempre setFields
@@ -24,15 +23,6 @@ export default function NewCharacter() {
 
   //race
   const [raceChar, setRaceChar] = useState([]);
-
-  // //originFeat
-  // const [originFeat, setOriginFeat] = useState("");
-
-  // //backgroundS
-  // const [background, setBackground] = useState("");
-
-  // //status
-  // const [status, setStatus] = useState("");
 
   //USeEFfect
   useEffect(() => {
@@ -77,11 +67,14 @@ export default function NewCharacter() {
 
     const response = await fetch("http://localhost:3000/characters", {
       method: "POST",
-      body: JSON.stringify(),
+      body: JSON.stringify(fields),
       headers: {
         "Content-Type": "application/json",
       },
     });
+
+    const data = await response.json();
+    navigate(`/characters/${data.id}`);
   }
 
   return (
@@ -101,7 +94,7 @@ export default function NewCharacter() {
         <p>Status è sicuro un menu a tendina molto veloce</p>
         <p>Finito cio vado di rifinitura del submit con la post</p>
       </div>
-      <form>
+      <form onSubmit={handleSumbit}>
         <label
           htmlFor="name"
           className="form-label">
@@ -172,8 +165,7 @@ export default function NewCharacter() {
                     ? 0.45
                     : 1,
                 transition: "opacity 0.2s ease",
-                outline:
-                  fields.classId === item.id ? "3px solid #000" : "none",
+                outline: fields.classId === item.id ? "3px solid #000" : "none",
               }}
               onClick={(e) => handleClassSelect(e, item.id)}>
               {item.name}
@@ -223,7 +215,7 @@ export default function NewCharacter() {
             value={status}
           />
         </div> */}
-        <button onSubmit={handleSumbit}>Sumbit</button>
+        <button type="submit">Sumbit</button>
       </form>
     </section>
   );
