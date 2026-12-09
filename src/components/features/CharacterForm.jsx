@@ -1,14 +1,17 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import characterStatus from "../../libs/vars";
 
-export default function CharacterForm() {
+export default function CharacterForm({ character = null }) {
   const navigate = useNavigate();
+  const isEdit = Boolean(character);
   const [fields, setFields] = useState({
     //
-    name: "",
-    classId: null,
-    raceId: null,
+    name: character?.name ?? "",
+    classId: character?.classes?.[0]?.id ?? null,
+    raceId: character?.race?.id ?? null,
+    status: character?.status ?? "inactive",
   });
 
   //class
@@ -49,8 +52,12 @@ export default function CharacterForm() {
   async function handleSumbit(e) {
     e.preventDefault();
 
-    const response = await fetch("http://localhost:3000/characters", {
-      method: "POST",
+    const url = isEdit
+      ? `http://localhost:3000/characters/${character.id}`
+      : "http://localhost:3000/characters";
+
+    const response = await fetch(url, {
+      method: isEdit ? "PATCH" : "POST",
       body: JSON.stringify(fields),
       headers: {
         "Content-Type": "application/json",
@@ -58,6 +65,12 @@ export default function CharacterForm() {
     });
 
     const data = await response.json();
+
+    if (!response.ok) {
+      console.error(data.error);
+      return;
+    }
+
     navigate(`/characters/${data.id}`);
   }
 
@@ -136,8 +149,42 @@ export default function CharacterForm() {
             ))}
           </div>
         </div>
+        {/**STATUS */}
+        <div>
+          <label htmlFor="">Status </label>
+          <div className="form-field">
+            {characterStatus.map((item) => (
+              <div key={item}>
+                <input
+                  type="radio"
+                  name="status"
+                  className="status"
+                  value={item}
+                  checked={fields.status === item}
+                  onChange={(e) =>
+                    setFields((actual) => ({
+                      ...actual,
+                      status: e.target.value,
+                    }))
+                  }
+                />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/**STATUS */}
+        <div>
+          <label htmlFor="image">Character Image</label>
+          <input
+            type="file"
+            id="image"
+            className="form-control"
+            accept="image/*"
+          />
+        </div>
         {/**SUBMIT BUTTON */}
-        <button type="submit">Sumbit</button>
+        <button type="submit">{isEdit ? "Update" : "Sumbit"}</button>
       </form>
       {/**FORM END */}
     </div>

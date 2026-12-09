@@ -4,7 +4,6 @@ export default function NewCharacter() {
   return (
     <section className="container">
       <h1>New Character</h1>
-      <h2>Update character</h2>
       <h2>TODO</h2>
       <div>
         <p>Dovrei fare da backend (credo) tanti modelli nuovi tratti, bg.</p>

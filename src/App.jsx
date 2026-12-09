@@ -7,6 +7,7 @@ import NotFound from "./pages/NotFound";
 import CharactersPage from "./pages/CharactersPage";
 import SingleCharacterPage from "./pages/SingleCharacterPage";
 import NewCharacter from "./pages/NewCharacter";
+import UpdateCharacterPage from "./pages/UpdateCharacterPage";
 
 function App() {
   return (
@@ -34,6 +35,10 @@ function App() {
             <Route
               path="/new-character"
               element={<NewCharacter />}
+            />
+            <Route
+              path="/characters/:id/update"
+              element={<UpdateCharacterPage />}
             />
             <Route
               path="/contact"

@@ -25,6 +25,7 @@ export default function SingleCharacterPage() {
       <Link to="/characters">Back</Link>
 
       <h2>CHARACTER HERE n : {id}</h2>
+      <Link to={`/characters/${id}/update`}>Edit</Link>
       <DeleteCharacter id={id} />
       <div className="d-flex">
         <img
