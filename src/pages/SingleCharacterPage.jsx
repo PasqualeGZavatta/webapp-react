@@ -29,7 +29,11 @@ export default function SingleCharacterPage() {
       <DeleteCharacter id={id} />
       <div className="d-flex">
         <img
-          src={avatarImg}
+          src={
+            character.image
+              ? `http://localhost:3000/${character.image}`
+              : avatarImg
+          }
           alt=""
           className="w-25 h-25 "
         />

@@ -12,6 +12,7 @@ export default function CharacterForm({ character = null }) {
     classId: character?.classes?.[0]?.id ?? null,
     raceId: character?.race?.id ?? null,
     status: character?.status ?? "inactive",
+    image: character?.image ?? null,
   });
 
   //class
@@ -56,12 +57,23 @@ export default function CharacterForm({ character = null }) {
       ? `http://localhost:3000/characters/${character.id}`
       : "http://localhost:3000/characters";
 
+    const formData = new FormData();
+
+    for (const key in fields) {
+      if (fields[key] !== null) {
+        formData.append(key, fields[key]);
+      }
+    }
+
+    // formData.append("name", fields.name);
+    // formData.append("status", fields.status);
+    // if (fields.classId !== null) formData.append("classId", fields.classId);
+    // if (fields.raceId !== null) formData.append("raceId", fields.raceId);
+    // if (fields.image instanceof File) formData.append("image", fields.image);
+
     const response = await fetch(url, {
       method: isEdit ? "PATCH" : "POST",
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
 
     const data = await response.json();
@@ -181,6 +193,12 @@ export default function CharacterForm({ character = null }) {
             id="image"
             className="form-control"
             accept="image/*"
+            onChange={(e) =>
+              setFields((actual) => ({
+                ...actual,
+                image: e.target.files?.[0] ?? null,
+              }))
+            }
           />
         </div>
         {/**SUBMIT BUTTON */}
