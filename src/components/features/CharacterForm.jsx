@@ -2,12 +2,20 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import characterStatus from "../../libs/vars";
+// import avatarImage from "../../assets/avatarExample.jpg";
 
 export default function CharacterForm({ character = null }) {
   const navigate = useNavigate();
+
+  const API_BACKEND = import.meta.env.VITE_API_BACKEND;
+  //qui vedo: true? allora ho il character e il form diventerà update quando dico const url = isEdit ? ... : ... ; altrimenti è Submit
   const isEdit = Boolean(character);
+
+  const [actualImage, setActualImage] = useState(null);
+
+  //ho character.name? allora il name è quello senno diventa ""
   const [fields, setFields] = useState({
-    //
+    //il ? dopo character indica che è opzionale nel modello schema.prisma, quindi se è null o undefined non si spacca
     name: character?.name ?? "",
     classId: character?.classes?.[0]?.id ?? null,
     raceId: character?.race?.id ?? null,
@@ -38,6 +46,15 @@ export default function CharacterForm({ character = null }) {
     }
     fetchRaceChar();
   }, []);
+
+  useEffect(() => {
+    async function fetchImage() {
+      if (character?.image) {
+        setActualImage(`${API_BACKEND}/${character.image}`);
+      }
+    }
+    fetchImage();
+  }, [character?.image, API_BACKEND]);
 
   //Handle FUnction
   function handleClassSelect(e, id) {
@@ -188,18 +205,30 @@ export default function CharacterForm({ character = null }) {
         {/**STATUS */}
         <div>
           <label htmlFor="image">Character Image</label>
-          <input
-            type="file"
-            id="image"
-            className="form-control"
-            accept="image/*"
-            onChange={(e) =>
-              setFields((actual) => ({
-                ...actual,
-                image: e.target.files?.[0] ?? null,
-              }))
-            }
-          />
+          <div>
+            <img
+              src={
+                !actualImage
+                  ? API_BACKEND + "/" + character?.image
+                  : actualImage
+
+                // character?.image
+                //   ? API_BACKEND + "/" + character.image
+                //   : actualImage
+              }></img>
+            <input
+              type="file"
+              id="image"
+              className="form-control"
+              accept="image/*"
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  image: e.target.files?.[0] ?? null,
+                }))
+              }
+            />
+          </div>
         </div>
         {/**SUBMIT BUTTON */}
         <button type="submit">{isEdit ? "Update" : "Sumbit"}</button>
