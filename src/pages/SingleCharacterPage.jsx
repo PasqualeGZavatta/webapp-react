@@ -25,6 +25,13 @@ export default function SingleCharacterPage() {
       <Link to="/characters">Back</Link>
 
       <h2>CHARACTER HERE n : {id}</h2>
+      {/**MODIFICHE */}
+      <h4>IN characterForm</h4>
+      <p>mettere tutto messo per bene : vedere poi</p>
+      <p>
+        Aggiungere un modo per inquadrare l'immagine quadrata e circolare e
+        salvare le 2 immagini in futuro. Per ora solo 1 è sufficiente
+      </p>
       <Link to={`/characters/${id}/update`}>Edit</Link>
       <DeleteCharacter id={id} />
       <div className="d-flex">

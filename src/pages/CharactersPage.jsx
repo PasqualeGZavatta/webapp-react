@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import { Link } from "react-router";
+
 // import testImage from "../assets/hero.png";
 import testAvatar from "../assets/avatarExample.jpg";
 
 export default function CharactersPage() {
+  const API_BACKEND = import.meta.env.VITE_API_BACKEND;
+
   const [characters, setCharacters] = useState([]);
 
   // fetch characters
@@ -36,6 +39,11 @@ export default function CharactersPage() {
           cosi via. Altrimenti e piu indicato forse farne caricare ogni volta 10
           finchè non finiscono
         </p>
+        <p>cambiare le immagini, mettere immagine generica</p>
+        <p>
+          mettere che a seconda della classe c'è un bordo attorno alla card
+          molto spesso di quel colore
+        </p>
       </div>
 
       <div className="row row-cols-2 g-4 mb-5 ">
@@ -47,7 +55,11 @@ export default function CharactersPage() {
               <div className="row g-0 h-100">
                 <div className="col-4 d-flex align-items-center justify-content-center bg-secondary bg-opacity-10">
                   <img
-                    src={testAvatar}
+                    src={
+                      character.image
+                        ? API_BACKEND + "/" + character.image
+                        : testAvatar
+                    }
                     alt={character.name}
                     className=" w-100 h-100 object-fit-cover card_img"
                   />
