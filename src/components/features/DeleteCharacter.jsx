@@ -1,8 +1,12 @@
+import { useAuth0 } from "@auth0/auth0-react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
 export default function DeleteCharacter({ id }) {
   const navigate = useNavigate();
+
+  //prende se non sbaglio il token senza popUp e cose varie(controllo per sicurezza)
+  const { getAccessTokenSilently } = useAuth0();
 
   async function handleDelete(e) {
     e.preventDefault();
@@ -12,8 +16,14 @@ export default function DeleteCharacter({ id }) {
     if (!hasAccepted) return;
 
     try {
+      //token
+      const token = await getAccessTokenSilently();
+
       const response = await fetch(`http://localhost:3000/characters/${id}`, {
         method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
 
       if (!response.ok) {
