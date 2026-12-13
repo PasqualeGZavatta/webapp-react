@@ -2,10 +2,13 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import characterStatus from "../../libs/vars";
+import { useAuth0 } from "@auth0/auth0-react";
 // import avatarImage from "../../assets/avatarExample.jpg";
 
 export default function CharacterForm({ character = null }) {
   const navigate = useNavigate();
+
+  const { isAuthenticated, isLoading } = useAuth0();
 
   const API_BACKEND = import.meta.env.VITE_API_BACKEND;
   //qui vedo: true? allora ho il character e il form diventerà update quando dico const url = isEdit ? ... : ... ; altrimenti è Submit
@@ -55,6 +58,15 @@ export default function CharacterForm({ character = null }) {
     }
     fetchImage();
   }, [character?.image, API_BACKEND]);
+
+  //controllo autenticazione
+
+  //questa cosa dice ma ricontrollare:  SE non sono autenticato, essendo async potrebbe rompersi tutto quindi isLoading serve a questo. Se sono autenticato vai avanti senno 404 (cosi tolgo errori console)
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate("/404");
+    }
+  }, [isLoading, isAuthenticated, navigate]);
 
   //Handle FUnction
   function handleClassSelect(e, id) {

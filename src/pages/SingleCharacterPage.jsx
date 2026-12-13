@@ -3,9 +3,11 @@ import avatarImg from "../assets/avatarExample.jpg";
 import { useState } from "react";
 import { useEffect } from "react";
 import DeleteCharacter from "../components/features/DeleteCharacter";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleCharacterPage() {
   const { id } = useParams();
+  const { isAuthenticated } = useAuth0();
 
   const [character, setCharacter] = useState([]);
 
@@ -32,8 +34,13 @@ export default function SingleCharacterPage() {
         Aggiungere un modo per inquadrare l'immagine quadrata e circolare e
         salvare le 2 immagini in futuro. Per ora solo 1 è sufficiente
       </p>
-      <Link to={`/characters/${id}/update`}>Edit</Link>
-      <DeleteCharacter id={id} />
+      {isAuthenticated && (
+        <>
+          <Link to={`/characters/${id}/update`}>Edit</Link>
+          <DeleteCharacter id={id} />
+        </>
+      )}
+
       <div className="d-flex">
         <img
           src={
