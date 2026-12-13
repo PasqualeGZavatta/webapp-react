@@ -11,12 +11,12 @@ createRoot(document.getElementById("root")).render(
     <Auth0Provider
       domain={import.meta.env.VITE_AUTH_DOMAIN}
       clientId={import.meta.env.VITE_AUTH_CLIENT}
+      cacheLocation="localstorage"
+      useRefreshTokens
       authorizationParams={{
         redirect_uri: window.location.origin,
         audience: import.meta.env.VITE_AUTH_AUDIENCE,
-        cacheLocation: "localstorage",
-      }}
-      useRefreshTokens>
+      }}>
       <App />
     </Auth0Provider>
   </StrictMode>,

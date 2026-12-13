@@ -8,6 +8,7 @@ import CharactersPage from "./pages/CharactersPage";
 import SingleCharacterPage from "./pages/SingleCharacterPage";
 import NewCharacter from "./pages/NewCharacter";
 import UpdateCharacterPage from "./pages/UpdateCharacterPage";
+import LoginPage from "./pages/LoginPage";
 
 function App() {
   return (
@@ -50,6 +51,10 @@ function App() {
               element={<AboutPage />}
             />
           </Route>
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
 
           <Route
             path="*"
