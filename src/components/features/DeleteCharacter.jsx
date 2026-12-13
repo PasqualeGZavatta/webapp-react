@@ -11,16 +11,29 @@ export default function DeleteCharacter({ id }) {
 
     if (!hasAccepted) return;
 
-    const response = await fetch(`http://localhost:3000/characters/${id}`, {
-      method: "DELETE",
-    });
+    try {
+      const response = await fetch(`http://localhost:3000/characters/${id}`, {
+        method: "DELETE",
+      });
 
-    if (!response.ok) {
-      alert("error");
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error("Post not found");
+        }
+        if (response.status === 401) {
+          throw new Error("Unothorized");
+        } else {
+          throw new Error(
+            "Operation Not available. Please try in a few minutes",
+          );
+        }
+      }
+
+      navigate(`/characters`);
+      toast.success("Character deleted");
+    } catch (e) {
+      toast.error(e.message);
     }
-
-    navigate(`/characters`);
-    toast.success("Character deleted");
   }
   return (
     <div>
