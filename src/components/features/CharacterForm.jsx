@@ -8,7 +8,7 @@ import { useAuth0 } from "@auth0/auth0-react";
 export default function CharacterForm({ character = null }) {
   const navigate = useNavigate();
 
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0();
 
   const API_BACKEND = import.meta.env.VITE_API_BACKEND;
   //qui vedo: true? allora ho il character e il form diventerà update quando dico const url = isEdit ? ... : ... ; altrimenti è Submit
@@ -100,9 +100,16 @@ export default function CharacterForm({ character = null }) {
     // if (fields.raceId !== null) formData.append("raceId", fields.raceId);
     // if (fields.image instanceof File) formData.append("image", fields.image);
 
+    //fetch
+
+    const token = await getAccessTokenSilently();
+
     const response = await fetch(url, {
       method: isEdit ? "PATCH" : "POST",
       body: formData,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     const data = await response.json();
