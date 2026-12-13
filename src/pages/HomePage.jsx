@@ -1,6 +1,12 @@
+import { useAuth0 } from "@auth0/auth0-react";
+import Alert from "../components/ui/Alert";
+
 export default function HomePage() {
+  const { isAuthenticated } = useAuth0();
+
   return (
     <div>
+      {isAuthenticated && <Alert text="Your are currently logged in" />}
       <h2>TODO</h2>
       <p>Cambiare visibilità nella navbar header delle preferenze e IA</p>
       <p>Per me che sto programmando vanno cambiate le cards con:</p>
