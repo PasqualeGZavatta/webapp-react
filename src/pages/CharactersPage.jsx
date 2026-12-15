@@ -7,8 +7,14 @@ import testAvatar from "../assets/avatarExample.jpg";
 
 export default function CharactersPage() {
   const API_BACKEND = import.meta.env.VITE_API_BACKEND;
+  const pageSize = 2;
 
   const [characters, setCharacters] = useState([]);
+
+  const [visibleCharactersCount, setVisibleCharactersCount] =
+    useState(pageSize);
+  //ritrona una copia dell'array characters che va da 0 a in questo caso 10 ESCLUSO
+  const visibleCharacters = characters.slice(0, visibleCharactersCount);
 
   // fetch characters
   useEffect(() => {
@@ -47,7 +53,7 @@ export default function CharactersPage() {
       </div>
 
       <div className="row row-cols-2 g-4 mb-5 ">
-        {characters.map((character) => (
+        {visibleCharacters.map((character) => (
           <div
             className="col "
             key={character.id}>
@@ -92,6 +98,16 @@ export default function CharactersPage() {
           </div>
         ))}
       </div>
+      {characters.length > visibleCharactersCount && (
+        <button
+          onClick={() =>
+            setVisibleCharactersCount(
+              visibleCharactersCount + visibleCharactersCount,
+            )
+          }>
+          Show More
+        </button>
+      )}
     </div>
   );
 }
