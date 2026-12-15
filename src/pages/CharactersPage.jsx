@@ -72,8 +72,15 @@ export default function CharactersPage() {
                 </div>
                 <div className="col-2 p-3">
                   <p>Name</p>
-                  <p>Level</p>
-                  <p>Hp</p>
+                  <p>Race</p>
+                  <p>Class </p>
+                  <p>Campaign</p>
+                  <p>Status</p>
+                  <Link
+                    to={`${character.id}`}
+                    className="justify-content-start p-0">
+                    View Full
+                  </Link>
                 </div>
                 <div className="col-6 ">
                   <section className="pt-3">
@@ -81,16 +88,28 @@ export default function CharactersPage() {
                       <p>{character.name}</p>
                     </div>
                     <div>
-                      <p>{character.current_level}</p>
+                      <p>{character.race.name}</p>
                     </div>
                     <div>
-                      <p>{character.current_hp}</p>
+                      <p>
+                        {character.classes[0].name} {"[ lv: "}
+                        {character.current_level}
+                        {" ]"}
+                      </p>
                     </div>
-                    <Link
-                      to={`${character.id}`}
-                      className="justify-content-start p-0">
-                      View here
-                    </Link>
+                    <div>
+                      <p>{character.campaign_name}</p>
+                    </div>
+                    <div>
+                      <p>{character.status}</p>
+                    </div>
+                    <div className="d-flex justify-content-center">
+                      <Link
+                        to={`${character.id}`}
+                        className="justify-content-start p-0">
+                        Quick edit
+                      </Link>
+                    </div>
                   </section>
                 </div>
               </div>
