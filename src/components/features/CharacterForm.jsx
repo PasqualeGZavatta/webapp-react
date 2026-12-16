@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { characterStatus } from "../../libs/vars";
 import { useAuth0 } from "@auth0/auth0-react";
 import { campaginType } from "../../libs/vars";
+import { toast } from "react-toastify";
 // import avatarImage from "../../assets/avatarExample.jpg";
 
 export default function CharacterForm({ character = null }) {
@@ -139,7 +140,8 @@ export default function CharacterForm({ character = null }) {
       return;
     }
 
-    navigate(`/characters/${data.id}`);
+    navigate(`/characters/`);
+    toast.success("Character updated");
   }
 
   return (

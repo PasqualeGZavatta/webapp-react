@@ -102,7 +102,7 @@ export default function CharactersPage() {
                     </div>
                     <div className="d-flex justify-content-center">
                       <Link
-                        to={`${character.id}`}
+                        to={`${character.id}/update`}
                         className="justify-content-start p-0">
                         Quick edit
                       </Link>
