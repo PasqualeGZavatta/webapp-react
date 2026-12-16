@@ -2,7 +2,7 @@ import CharacterForm from "../components/features/CharacterForm";
 
 export default function NewCharacter() {
   return (
-    <section className="container">
+    <section className="container-fluid">
       <h1>New Character</h1>
       <h2>TODO</h2>
       <div>

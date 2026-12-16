@@ -1,3 +1,3 @@
-const characterStatus = ["planning", "ready", "active", "inactive", "dead"];
+export const characterStatus = ["planning", "ready", "active", "inactive"];
 
-export default characterStatus;
+export const isAlive = true;

@@ -35,17 +35,14 @@ export default function CharactersPage() {
       <div>
         <h3>TODO</h3>
         <h5>Rivedere Home</h5>
-        <p>mettere view sulla sinistra e modifica sulla destra</p>
+
         <p>
           Fare una icona "+" che crea un pg velocemente come post scegliendo
-          solo: "nome, classe, razza"
+          solo: "nome, classe, razza" / è un secondo form che funge anche per il
+          quick edit
         </p>
-        <p>
-          Mettere un limit di 10 characters con una freccetta che va a pag 2-3 e
-          cosi via. Altrimenti e piu indicato forse farne caricare ogni volta 10
-          finchè non finiscono
-        </p>
-        <p>cambiare le immagini, mettere immagine generica</p>
+
+        <p>cambiare le immagini, mettere immagine generica sensata</p>
         <p>
           mettere che a seconda della classe c'è un bordo attorno alla card
           molto spesso di quel colore

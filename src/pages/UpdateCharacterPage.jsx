@@ -26,7 +26,7 @@ export default function UpdateCharacterPage() {
   if (!character) return <p>Character not found</p>;
 
   return (
-    <section className="container">
+    <section className="container-fluid">
       <h2>Update Character</h2>
       <CharacterForm
         key={character.id}

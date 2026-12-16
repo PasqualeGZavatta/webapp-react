@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import characterStatus from "../../libs/vars";
+import { characterStatus } from "../../libs/vars";
 import { useAuth0 } from "@auth0/auth0-react";
 // import avatarImage from "../../assets/avatarExample.jpg";
 
@@ -16,13 +16,14 @@ export default function CharacterForm({ character = null }) {
 
   const [actualImage, setActualImage] = useState(null);
 
-  //ho character.name? allora il name è quello senno diventa ""
+  //ho character.name? allora il name ?? quello senno diventa ""
   const [fields, setFields] = useState({
-    //il ? dopo character indica che è opzionale nel modello schema.prisma, quindi se è null o undefined non si spacca
+    //il ? dopo character indica che ?? opzionale nel modello schema.prisma, quindi se ?? null o undefined non si spacca
     name: character?.name ?? "",
     classId: character?.classes?.[0]?.id ?? null,
     raceId: character?.race?.id ?? null,
     status: character?.status ?? "inactive",
+    current_level: character?.current_level ?? 1,
     image: character?.image ?? null,
   });
 
@@ -71,11 +72,27 @@ export default function CharacterForm({ character = null }) {
   //Handle FUnction
   function handleClassSelect(e, id) {
     e.preventDefault();
-    setFields((actual) => ({ ...actual, classId: id }));
+    setFields((actual) => ({
+      ...actual,
+      classId: actual.classId === id ? null : id,
+    }));
   }
   function handleRaceSelect(e) {
     setFields((actual) => ({ ...actual, raceId: Number(e.target.value) }));
-    console.log(raceChar);
+  }
+
+  //LEVEL
+  function decreaseLevel() {
+    setFields((actual) => ({
+      ...actual,
+      current_level: Math.max(1, actual.current_level - 1),
+    }));
+  }
+  function increaseLevel() {
+    setFields((actual) => ({
+      ...actual,
+      current_level: Math.min(20, actual.current_level + 1),
+    }));
   }
 
   //SUBMIT
@@ -124,19 +141,24 @@ export default function CharacterForm({ character = null }) {
 
   return (
     <div>
-      <form onSubmit={handleSumbit}>
+      <p>Aggiungere gli obbligatori : Level- CampaignName</p>
+      <p>aggiungere un vars con : alive - dead</p>
+      <p>
+        Aggiungere i non obbligatori: Concept- Carattere (Traits, ideals, bonds,
+        flaws)- Background name - Origin_feat (da vars che dovr?? creare)-
+        ALIVE/DEAD (se ?? morto anche Death_scene come opzionale) -
+      </p>
+      <p>forse Rimuovrere Current HP</p>
+      <form
+        onSubmit={handleSumbit}
+        className="form-container">
         {/**NAME */}
         <div>
-          <label
-            htmlFor="name"
-            className="form-label">
-            Name and Surname
-          </label>
+          <h4>Name and Surname</h4>
           <input
             type="text"
-            name=""
-            id=""
-            className="form-control"
+            id="name"
+            className="form-control input-name"
             value={fields.name}
             onChange={(e) =>
               setFields((actual) => ({
@@ -146,44 +168,64 @@ export default function CharacterForm({ character = null }) {
             }
           />
         </div>
-        {/**CLASS */}
-        <div>
-          <label
-            htmlFor="class"
-            className="form-label">
-            Class{" "}
-          </label>
-          <div className="half-buttons">
-            {classChar.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="btn border-0 "
-                value={item.name}
-                //mi faccio aiutare da IA per opacità e la transition.
-                style={{
-                  backgroundColor: item.color_class,
-                  color: "#fff",
-                  opacity:
-                    fields.classId !== null && fields.classId !== item.id
-                      ? 0.45
-                      : 1,
-                  transition: "opacity 0.2s ease",
-                  outline:
-                    fields.classId === item.id ? "3px solid #000" : "none",
-                }}
-                onClick={(e) => handleClassSelect(e, item.id)}>
-                {item.name}
-              </button>
-            ))}
+        {/**CLASS + LEVEL */}
+        <div className="d-flex flex-wrap align-items-start gap-4">
+          {/**CLASS */}
+          <div>
+            <h4>Class</h4>
+            <div className="half-buttons">
+              {classChar.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="btn border-0 "
+                  value={item.name}
+                  //mi faccio aiutare da IA per opacità e la transition.
+                  style={{
+                    backgroundColor: item.color_class,
+                    color: "#fff",
+                    opacity:
+                      fields.classId !== null && fields.classId !== item.id
+                        ? 0.45
+                        : 1,
+                    transition: "opacity 0.2s ease",
+                    outline:
+                      fields.classId === item.id ? "3px solid #000" : "none",
+                  }}
+                  onClick={(e) => handleClassSelect(e, item.id)}>
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          {/**LEVEL */}
+          <div className="level-control">
+            <h4 className="mb-0">Level:</h4>
+            <button
+              type="button"
+              className="level-btn"
+              onClick={decreaseLevel}
+              disabled={fields.current_level <= 1}>
+              -
+            </button>
+            <span className="level-value">{fields.current_level}</span>
+            <button
+              type="button"
+              className="level-btn"
+              onClick={increaseLevel}
+              disabled={fields.current_level >= 20}>
+              +
+            </button>
           </div>
         </div>
         {/**RACE */}
         <div>
-          <label htmlFor="">Race </label>
-          <div className="form-field">
+          <h4>Race</h4>
+          <div className="race-grid">
             {raceChar.map((item) => (
-              <div key={item.name}>
+              <label
+                key={item.name}
+                className="race-item">
                 <input
                   type="radio"
                   name="race"
@@ -192,38 +234,46 @@ export default function CharacterForm({ character = null }) {
                   checked={fields.raceId === item.id}
                   onChange={handleRaceSelect}
                 />
-                <span> {item.name}</span>
-              </div>
+                <span>{item.name}</span>
+              </label>
             ))}
           </div>
         </div>
         {/**STATUS */}
         <div>
-          <label htmlFor="">Status </label>
-          <div className="form-field">
+          <h4>Status</h4>
+          <div className="status-grid">
             {characterStatus.map((item) => (
-              <div key={item}>
-                <input
-                  type="radio"
-                  name="status"
-                  className="status"
-                  value={item}
-                  checked={fields.status === item}
-                  onChange={(e) =>
-                    setFields((actual) => ({
-                      ...actual,
-                      status: e.target.value,
-                    }))
-                  }
-                />
-                <span>{item}</span>
-              </div>
+              <button
+                key={item}
+                type="button"
+                className="btn border-0"
+                style={{
+                  //qui aggiungerai i colori per i 4 status
+                  opacity: fields.status !== item ? 0.45 : 1,
+                  transition: "opacity 0.2s ease",
+                  outline: fields.status === item ? "3px solid #000" : "none",
+                }}
+                onClick={() =>
+                  setFields((actual) => ({ ...actual, status: item }))
+                }>
+                {item}
+              </button>
             ))}
           </div>
         </div>
-        {/**STATUS */}
+        {/**Campaign Name */}
+        <button>ADVANCED</button>
+        {/**Concept */}
+        {/**level */}
+        {/**Carattere:(tratti-ideals-bonds-flaw) */}
+        {/**Background name */}
+        {/**Origin Feat (fare un vars con una 10ina di oggetti Con nome e testo) */}
+        {/**IS ALIVE */}
+        {/**Death_scene */}
+        {/**Image */}
         <div>
-          <label htmlFor="image">Character Image</label>
+          <h4>Character Image</h4>
           <div>
             <img
               src={
