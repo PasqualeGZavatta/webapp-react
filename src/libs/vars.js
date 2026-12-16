@@ -18,3 +18,5 @@ export const characterStatus = [
 ];
 
 export const isAlive = true;
+
+export const campaginType = ["Campaign", "One Shot"];

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { characterStatus } from "../../libs/vars";
 import { useAuth0 } from "@auth0/auth0-react";
+import { campaginType } from "../../libs/vars";
 // import avatarImage from "../../assets/avatarExample.jpg";
 
 export default function CharacterForm({ character = null }) {
@@ -23,6 +24,8 @@ export default function CharacterForm({ character = null }) {
     classId: character?.classes?.[0]?.id ?? null,
     raceId: character?.race?.id ?? null,
     status: character?.status ?? "inactive",
+    campaign_name: character?.campaign_name ?? "",
+    campaign_type: character?.campaign_type ?? null,
     current_level: character?.current_level ?? 1,
     image: character?.image ?? null,
   });
@@ -245,7 +248,7 @@ export default function CharacterForm({ character = null }) {
           <div className="status-grid">
             {characterStatus.map((item) => (
               <button
-                key={item}
+                key={item.text}
                 type="button"
                 className="btn border-0"
                 style={{
@@ -266,6 +269,40 @@ export default function CharacterForm({ character = null }) {
           </div>
         </div>
         {/**Campaign Name */}
+        <div>
+          <h4>Campaign Name</h4>
+          <input
+            type="text"
+            id="campaign_name"
+            className="form-control input-name"
+            value={fields.campaign_name}
+            onChange={(e) =>
+              setFields((actual) => ({
+                ...actual,
+                campaign_name: e.target.value,
+              }))
+            }
+          />
+          <div className="d-flex gap-3 mt-3">
+            {campaginType.map((item) => (
+              <label
+                key={item}
+                className="d-flex align-items-center gap-2">
+                <input
+                  type="radio"
+                  name="campaign_type"
+                  className="radio"
+                  value={item}
+                  checked={fields.campaign_type === item}
+                  onChange={() =>
+                    setFields((actual) => ({ ...actual, campaign_type: item }))
+                  }
+                />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </div>
         <button>ADVANCED</button>
         {/**Concept */}
         {/**level */}
