@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { characterStatus } from "../../libs/vars";
@@ -250,14 +250,17 @@ export default function CharacterForm({ character = null }) {
                 className="btn border-0"
                 style={{
                   //qui aggiungerai i colori per i 4 status
-                  opacity: fields.status !== item ? 0.45 : 1,
+                  backgroundColor: item.color,
+                  color: "#fff",
+                  opacity: fields.status !== item.text ? 0.45 : 1,
                   transition: "opacity 0.2s ease",
-                  outline: fields.status === item ? "3px solid #000" : "none",
+                  outline:
+                    fields.status === item.text ? "3px solid #000" : "none",
                 }}
                 onClick={() =>
-                  setFields((actual) => ({ ...actual, status: item }))
+                  setFields((actual) => ({ ...actual, status: item.text }))
                 }>
-                {item}
+                {item.text}
               </button>
             ))}
           </div>
