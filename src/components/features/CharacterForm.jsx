@@ -86,6 +86,37 @@ export default function CharacterForm({ character = null }) {
     setFields((actual) => ({ ...actual, raceId: Number(e.target.value) }));
   }
 
+  // CROP QUADRATO CENTRALE
+  async function handleImageSelect(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const image = new Image();
+    image.src = URL.createObjectURL(file);
+    await image.decode();
+
+    const side = Math.min(image.width, image.height);
+    const x = (image.width - side) / 2;
+    const y = (image.height - side) / 2;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+    canvas
+      .getContext("2d")
+      .drawImage(image, x, y, side, side, 0, 0, 512, 512);
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.9)
+    );
+    URL.revokeObjectURL(image.src);
+
+    const croppedFile = new File([blob], "avatar.jpg", { type: "image/jpeg" });
+    setActualImage(URL.createObjectURL(croppedFile));
+    setFields((actual) => ({ ...actual, image: croppedFile }));
+  }
+  // FINE CROP QUADRATO CENTRALE
+
   //LEVEL
   function decreaseLevel() {
     setFields((actual) => ({
@@ -339,12 +370,14 @@ export default function CharacterForm({ character = null }) {
                 id="image"
                 className="form-control"
                 accept="image/*"
-                onChange={(e) =>
-                  setFields((actual) => ({
-                    ...actual,
-                    image: e.target.files?.[0] ?? null,
-                  }))
-                }
+                onChange={handleImageSelect}
+                //per ripassare a Vanilla image cancellare attuale onChange e il blocco "CROP QUADRATO CENTRALE"
+                // onChange={(e) =>
+                //   setFields((actual) => ({
+                //     ...actual,
+                //     image: e.target.files?.[0] ?? null,
+                //   }))
+                // }
               />
             </div>
           </div>
