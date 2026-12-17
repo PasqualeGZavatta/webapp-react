@@ -67,8 +67,9 @@ export default function CharacterForm({ character = null }) {
   //controllo autenticazione
 
   //questa cosa dice ma ricontrollare:  SE non sono autenticato, essendo async potrebbe rompersi tutto quindi isLoading serve a questo. Se sono autenticato vai avanti senno 404 (cosi tolgo errori console)
+
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isLoading && !isAuthenticated) {
       navigate("/404");
     }
   }, [isLoading, isAuthenticated, navigate]);

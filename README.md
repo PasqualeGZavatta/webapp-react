@@ -6,9 +6,9 @@ Single Page Application del progetto d'esame full-stack **D&D Character Planner*
 
 L'app permette di:
 
-- consultare la lista dei personaggi e il dettaglio di ciascuno;
-- creare un personaggio scegliendo nome, classe, razza, stato e immagine;
-- modificare un personaggio esistente;
+- consultare la lista dei personaggi, caricata a blocchi di 2 con il bottone `Show More`, e il dettaglio di ciascuno;
+- creare un personaggio scegliendo nome, classe, razza, livello, stato, campagna e immagine;
+- modificare un personaggio esistente, anche dal link `Quick edit` della card;
 - eliminare un personaggio;
 - autenticarsi con Auth0 e vedere le azioni di scrittura solo quando si è autenticati.
 
@@ -46,7 +46,7 @@ webapp-react/
 │  │  └─ FooterLayout.jsx
 │  ├─ pages/
 │  │  ├─ HomePage.jsx
-│  │  ├─ CharactersPage.jsx    # lista personaggi
+│  │  ├─ CharactersPage.jsx    # lista personaggi con Show More
 │  │  ├─ SingleCharacterPage.jsx
 │  │  ├─ NewCharacter.jsx
 │  │  ├─ UpdateCharacterPage.jsx
@@ -56,13 +56,13 @@ webapp-react/
 │  │  └─ NotFound.jsx
 │  ├─ components/
 │  │  ├─ features/
-│  │  │  ├─ CharacterForm.jsx  # form riusato per create/update
+│  │  │  ├─ CharacterForm.jsx  # form essenziale create/update
 │  │  │  └─ DeleteCharacter.jsx
 │  │  └─ ui/
 │  │     └─ Alert.jsx
 │  └─ libs/
-│     ├─ vars.js               # stati personaggio
-│     └─ utils.js              # livelli 1–20
+│     ├─ vars.js               # stati colorati e tipi campagna
+│     └─ utils.js              # livelli 1–20 (non più usato dal form)
 └─ .env                        # ignorato da Git
 ```
 
@@ -82,17 +82,18 @@ webapp-react/
 
 ## Flusso dati e componenti
 
-- **`CharactersPage`** — `useEffect` + `useState` per `GET /characters`; mostra card con immagine (dal DB o avatar), nome, livello, HP e link al dettaglio.
-- **`SingleCharacterPage`** — `useParams` per l'id, `GET /characters/:id`, visualizza i campi della scheda; `Edit` e `DeleteCharacter` compaiono solo se `isAuthenticated`.
+- **`CharactersPage`** — `useEffect` + `useState` per `GET /characters`; `pageSize = 2`, `visibleCharacters` ottenuto con `slice(0, visibleCharactersCount)` e bottone `Show More` che raddoppia il conteggio visibile. Ogni card mostra immagine (dal DB o avatar), nome, razza, classe+livello, campagna, stato, `View Full` e `Quick edit` verso `/characters/:id/update`.
+- **`SingleCharacterPage`** — `useParams` per l'id, `GET /characters/:id`, `useNavigate` per un controllo tentato sul 404; visualizza i campi della scheda; `Edit` e `DeleteCharacter` compaiono solo se `isAuthenticated`.
 - **`NewCharacter`** — contiene solo l'intestazione e renderizza `CharacterForm` senza prop.
 - **`UpdateCharacterPage`** — `GET /characters/:id`, gestisce `loading`/`not found`, poi passa `character` a `CharacterForm` con `key={character.id}`.
 - **`CharacterForm`** — componente unico per create/update:
   - deriva `isEdit` dalla presenza di `character`;
   - carica `/classes` e `/races` con due `useEffect`;
-  - gestisce nome, classe (bottoni colorati con `color_class`), razza, stato e immagine;
+  - gestisce `name` (required), `classId` (bottoni colorati, default `1`), `raceId` (radio required), `status` (bottoni da `characterStatus`), `current_level` (stepper 1–20), `campaign_name` (required), `campaign_type` (radio `Campaign`/`One Shot`) e immagine;
   - invia `FormData` con `POST /characters` o `PATCH /characters/:id`;
   - aggiunge `Authorization: Bearer <token>` tramite `getAccessTokenSilently()`;
-  - reindirizza al dettaglio con `navigate`.
+  - dopo il submit torna a `/characters` e mostra un toast.
+- **`libs/vars.js`** — `characterStatus` è un array di oggetti `{ text, color }` (`planning`, `ready`, `active`, `inactive`); `campaginType` contiene `Campaign` e `One Shot`.
 - **`DeleteCharacter`** — `confirm`, `DELETE /characters/:id`, gestione errori 404/401/altro con `react-toastify`.
 - **`HeaderLayout`** — navbar con `NavLink`, link `New Character` visibile solo se autenticato, bottone `Logout`.
 - **`AppLayout`** — `HeaderLayout`, `Outlet`, `ToastContainer`, `FooterLayout`.
@@ -118,7 +119,7 @@ webapp-react/
 
 - Il login parte da `LoginPage` con `loginWithRedirect`.
 - Il token per le API si ottiene con `getAccessTokenSilently()` e viene inviato come `Bearer`.
-- La UI nasconde `Edit`, `Delete`, `New Character` e reindirizza dal form se non autenticati.
+- La UI nasconde `Edit`, `Delete`, `New Character`; `CharacterForm` reindirizza a `/404` (gestito dalla catch-all `*`) se non autenticato.
 - Il back-end richiede che il claim `sub` corrisponda al proprio `OWNER_ID`.
 
 ## Variabili d'ambiente
@@ -150,9 +151,9 @@ pnpm preview  # anteprima della build
 pnpm lint     # ESLint
 ```
 
-## Cronologia commit (FE1–FE38)
+## Cronologia commit (FE1–FE46)
 
-Identificativi `FE1`…`FE38` in ordine cronologico (dal primo all'ultimo commit del repository front-end). Il titolo originale è quello di Git.
+Identificativi `FE1`…`FE46` in ordine cronologico (dal primo all'ultimo commit del repository front-end). Il titolo originale è quello di Git.
 
 ### Fase 1 — Setup, layout e routing (FE1–FE11)
 
@@ -278,13 +279,46 @@ Gestione errori 404/401/altro con toast. | Messaggi chiari e nessun crash.
 `FE38` | CharacterForm con authorization token (no try-catch)  
 Token Bearer nelle richieste POST/PATCH del form. | Autorizzare create e update.
 
+### Fase 6 — Rifiniture lista, dettaglio e form (FE39–FE46)
+
+`FE39` | Fix della singlePage application con navigate 404 se non esiste l'id dall'url  
+Modifiche a `SingleCharacterPage`: import di `useNavigate`, controllo tentato sulla risposta 404, riordino del JSX e campi della scheda; aggiunto/aggiornato il README con la cronologia FE1–FE38. | Tentare di rimandare alla 404 per id inesistenti.
+
+`FE40` | Aggiunto button showMore con attuale limite 2 che è visibile solo se ci sono altri char da caricare ene carica sempre altri 2 in questo caso  
+`CharactersPage`: `pageSize = 2`, stato `visibleCharactersCount`, `visibleCharacters` con `slice` e bottone `Show More` visibile solo se ci sono altri personaggi. | Mostrare i personaggi a blocchi.
+
+`FE41` | Corrette caratteristiche all'interno delle singole schede pre cambio schema.prisma per i ? o gli obbligatori  
+Card aggiornate: razza, classe+livello, campagna e stato al posto di livello/HP; link `View Full` e `Quick edit`. | Allineare la card ai campi del nuovo schema.
+
+`FE42` | Character form delle cose Essenziali. Ora passo all'advance details. Index.css aggiornato con nuove classi  
+`CharacterForm` riorganizzato con i campi essenziali: stepper livello 1–20, layout a griglia e nuove classi CSS; `vars.js` esporta `characterStatus` come named export. | Avere un form essenziale usabile e pronto per gli advanced details.
+
+`FE43` | Cambio di characterStatus da array ad array di oggetti. Cambiato i campi da item a item.text in "Status" e aggiunto i colori di pulsante (da prendere da vars) e delle scritte  
+`characterStatus` diventa un array di oggetti `{ text, color }`; i bottoni dello stato usano `item.text` e `item.color`. | Differenziare gli stati anche visivamente.
+
+`FE44` | Aggiunta Campaign_name e type  
+Aggiunti `campaign_name` (required) e `campaign_type` con radio `Campaign`/`One Shot` tramite `campaginType`. | Completare i dati essenziali del personaggio.
+
+`FE45` | metto i require per il submit ed imposto il default dei bottoni class perhcè non si possono fare require li senza altri controlli  
+Aggiunti i `required` a nome, razza e campagna; `classId` di default a `1` per evitare submit senza classe. | Validazione minima lato UI.
+
+`FE46` | quickEdit > id/update toast.success() per gli edit  
+Link `Quick edit` della card corretto verso `/characters/:id/update`; dopo create/update il form torna a `/characters` e mostra `toast.success`. | Correggere la modifica rapida e dare feedback dopo il submit.
+
 ## Limiti noti
 
-- Diverse fetch usano ancora `http://localhost:3000` hardcoded, nonostante esista `VITE_API_BACKEND`.
+- Diverse fetch usano ancora `http://localhost:3000` hardcoded, nonostante esista `VITE_API_BACKEND` (usato solo per gli URL delle immagini in `CharactersPage` e `CharacterForm`).
+- `CharactersPage` non ha stati di loading/errore e assume che `race` e `classes[0]` esistano, nonostante nel modello Prisma siano opzionali.
+- `Show More` è solo client-side: parte da 2 card e raddoppia il conteggio visibile; non c'è paginazione lato back-end.
+- `SingleCharacterPage` contiene `if (!response.status === 404)`, espressione sempre falsa: il redirect per id inesistente di fatto non scatta. `/404` non è una rotta esplicita ma viene raccolta dalla catch-all `*`.
+- In creazione `CharacterForm` invia anche `campaign_name`, `campaign_type` e `current_level`, ma lo `store` del back-end salva solo `name`, `raceId`, `classId`, `status` e `image`; questi campi restano ai default del database.
+- I valori di stato usati dalla UI (`planning`/`ready`/`active`/`inactive`) non coincidono con quelli indicati nei commenti dello schema (`idea`/`inactive`/`active`/`dead`); `campaign_type` arriva come `Campaign`/`One Shot` mentre il default del back-end è `campaign`.
+- Il bottone `ADVANCED` nel form non ha `type="button"`, quindi invia il form; i campi avanzati non sono ancora implementati.
+- Il submit di `CharacterForm` non ha `try/catch`: gli errori sono solo stampati con `console.error`, e il toast di successo dice sempre `Character updated` anche in creazione.
+- La preview dell'immagine nel form può costruire un URL con `undefined` quando non c'è immagine; la scelta di un nuovo file non aggiorna l'anteprima.
 - Sono presenti testi segnaposto/TODO in `HomePage`, `NewCharacter`, `SingleCharacterPage` e nelle card.
 - `AboutPage` e `ContactPage` contengono solo lorem ipsum.
-- Il form gestisce solo nome, classe, razza, stato e immagine: gli altri campi supportati dal back-end non sono editabili dalla UI.
-- Il submit di `CharacterForm` non ha `try/catch`, a differenza di `DeleteCharacter`.
+- Il form gestisce solo nome, classe, razza, livello, stato, campagna e immagine: background, tratti, ideals, bonds, flaws, backstory, origin feat e death scene non sono editabili dalla UI.
 - Il CSS di `react-toastify` non viene importato: `ToastContainer` è montato ma senza gli stili della libreria.
-- In creazione, la preview dell'immagine può costruire un URL con `undefined` se non c'è immagine.
+- `src/libs/utils.js` (array livelli 1–20) non è più importato: il level stepper usa direttamente i limiti 1–20.
 - Non ci sono test automatici; è configurato solo ESLint.
